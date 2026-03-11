@@ -1,0 +1,125 @@
+{{ define "main" }}
+
+{{/* Hero Slider */}}
+{{ partial "hero-slider.html" . }}
+
+{{/* Contenu additionnel */}}
+{{ with .Content }}
+<section class="px-4 py-8 md:px-8">
+  <div class="mx-auto max-w-3xl">
+    <div class="text-justify text-stone-700">
+      {{ . }}
+    </div>
+  </div>
+</section>
+{{ end }}
+
+{{/* Déroulement */}}
+{{ with .Params.deroulement }}
+<section class="px-4 py-16 md:px-8">
+  <div class="mx-auto max-w-5xl">
+    
+    <h2 class="flex items-center justify-center text-xs font-medium uppercase tracking-widest text-stone-600">
+      <span>{{ .title }}</span>
+      <span class="ml-4 h-0.5 w-10 bg-amber-400"></span>
+    </h2>
+
+    <div class="mt-12 grid gap-8 sm:grid-cols-2 md:grid-cols-4">
+      {{ range .etapes }}
+      <div class="text-center">
+        <div class="mx-auto mb-4 h-24 w-24 text-amber-400">
+          {{ partial (printf "icons/%s.html" .icon) . }}
+        </div>
+        <h3 class="font-serif text-lg font-medium text-stone-800">{{ .titre }}</h3>
+        <p class="mt-2 text-sm leading-relaxed text-stone-600">{{ .description }}</p>
+      </div>
+      {{ end }}
+    </div>
+
+  </div>
+</section>
+{{ end }}
+
+{{/* Infos pratiques */}}
+{{ with .Params.infos }}
+<section class="border-t border-stone-200 px-4 py-16 md:px-8">
+  <div class="mx-auto max-w-4xl">
+    
+    <h2 class="text-center text-xs font-medium uppercase tracking-widest text-stone-600">
+      {{ .title }}
+    </h2>
+
+    <div class="mt-10 grid grid-cols-2 gap-8 md:grid-cols-4">
+      {{ range .items }}
+      <div class="flex items-start gap-3">
+        <div class="flex-shrink-0 text-amber-500">
+          {{ partial (printf "icons/%s.html" .icon) . }}
+        </div>
+        <div>
+          <p class="font-medium text-stone-800">{{ .label }}</p>
+          <p class="text-sm text-stone-600">{{ .value }}</p>
+        </div>
+      </div>
+      {{ end }}
+    </div>
+
+  </div>
+</section>
+{{ end }}
+{{/* Partenaires traiteurs */}}
+{{ with .Params.partenaires }}
+<section class="px-4 py-16 md:px-8">
+  <div class="mx-auto max-w-3xl text-center">
+    <h2 class="font-serif text-2xl font-medium text-stone-800 md:text-3xl">
+      {{ .title }}
+    </h2>
+    <p class="mt-4 text-stone-600">
+      {{ .description }}
+    </p>
+    {{ with .items }}
+    <div class="mt-10 grid gap-8 md:grid-cols-2">
+      {{ range . }}
+      <div class="rounded-lg border border-stone-200 p-6">
+        <h3 class="font-serif text-xl font-medium text-stone-800">{{ .name }}</h3>
+        <p class="mt-2 text-stone-600">{{ .description }}</p>
+      </div>
+      {{ end }}
+    </div>
+    {{ end }}
+    {{ with .note }}
+    <p class="mt-8 text-sm text-stone-500 italic">
+      {{ . }}
+    </p>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
+
+{{/* Citation finale */}}
+{{ with .Params.citation }}
+<section class="px-4 py-20 md:px-8">
+  <div class="mx-auto max-w-3xl text-center">
+    <p class="font-serif text-2xl leading-relaxed text-stone-700 md:text-3xl">
+      {{ .text }}
+    </p>
+    {{ with .cta }}
+    <a
+      href="{{ .url | relURL }}"
+      class="mt-10 inline-block rounded-full bg-amber-400 px-10 py-4 text-sm font-medium uppercase tracking-widest text-stone-800 transition hover:bg-amber-500"
+    >
+      {{ .label }}
+    </a>
+    {{ end }}
+    {{ with site.Params.contact.phone }}
+    <p class="mt-6 text-sm text-stone-500">
+      ou appelez-nous au <a href="tel:{{ . | replaceRE " " "" }}" class="text-stone-700 underline transition hover:text-amber-500">{{ . }}</a>
+    </p>
+    {{ end }}
+  </div>
+</section>
+{{ end }}
+{{/* Avis Google */}}
+{{ partial "avis-google.html" . }}
+
+
+{{ end }}
